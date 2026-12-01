@@ -34,8 +34,8 @@ tar xzf lwchat-*.tar.gz
 ./lwchat install
 ```
 
-To install a specific version: `curl -fsSL .../install.sh | LWCHAT_VERSION=v0.5.0 sh`.
-To update, run the install command again. To remove: `lwchat uninstall` (your data in `~/.lwchat/` is kept).
+To install a specific version: `curl -fsSL .../install.sh | LWCHAT_VERSION=v0.6.0 sh`.
+To update, run `lwchat self-update` (or the install command again). To remove: `lwchat uninstall` (your data in `~/.lwchat/` is kept).
 
 ## Upgrading from the old Node version
 
@@ -78,6 +78,8 @@ lwchat reply 126270 "Looks good @Priya" --dry-run    # preview only, nothing is 
 lwchat edit 126270 "Deployed to staging (v2)"        # fix your latest message in that thread
 lwchat react 126270 thumbsup                         # react to the latest message
 lwchat dm priya@example.com "Quick question"
+lwchat read 126270 --analyze           # also returns the text of PDF/text attachments (PDFs need pdftotext)
+make test 2>&1 | tail -20 | lwchat post myspace -   # "-" = read the message from stdin
 lwchat --help                          # every command
 ```
 

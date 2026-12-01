@@ -126,6 +126,7 @@ Tell the user it is installed and give two or three example requests they can no
   (installed by step 2; also at `skill/SKILL.md` in the source project).
 - **Always pass `--json`** and parse it. Errors are `{"ok": false, "error": "..."}` with exit code 1.
 - Cut output with `--fields a,b.c`. Get only new messages with `lwchat read <id> --since last`.
+- Attachments: `lwchat read <id> --analyze --json` downloads files and returns text in `analysis.text` for text/JSON/PDF (PDFs need `pdftotext`; if `text_hint` appears, offer to install poppler). Post a file with `--attach <path>`. A message of `-` reads stdin.
 - Preview any send with `--dry-run`, show the user the final text, then send.
 
 Common requests:
@@ -147,7 +148,7 @@ Common requests:
 - `reply`/`post` only write to allowed spaces. `edit`/`delete`/`react` only affect the user's own messages (react: any message).
 - `delete` needs `--yes`. If someone wrote `#stoplwchat` in a thread, lwchat will refuse to post there: respect it.
 - Never print or copy `~/.lwchat/tokens.json`.
-- Update: run the install command again. Remove: `lwchat uninstall` (keeps `~/.lwchat/`).
+- Update: `lwchat self-update` (or run the install command again). Remove: `lwchat uninstall` (keeps `~/.lwchat/`).
 
 ## Troubleshooting
 
