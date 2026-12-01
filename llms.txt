@@ -1,0 +1,9 @@
+# lwchat
+> Command-line tool for Google Chat and Redmine, for humans and AI agents. One binary for macOS (Apple Silicon) and Linux (x86_64).
+
+To install and use it, follow the instructions in AGENTS.md (same content as README.md, written for agents).
+
+- [AGENTS.md](https://raw.githubusercontent.com/sibincbaby/lwchat-releases/main/AGENTS.md): step-by-step install, sign-in, setup and usage rules for an AI agent
+- [README.md](https://raw.githubusercontent.com/sibincbaby/lwchat-releases/main/README.md): the same for humans
+- [install.sh](https://raw.githubusercontent.com/sibincbaby/lwchat-releases/main/install.sh): one-command installer
+- [Releases](https://github.com/sibincbaby/lwchat-releases/releases/latest): binaries and SHA256SUMS

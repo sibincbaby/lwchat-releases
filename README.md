@@ -4,6 +4,9 @@
 
 This repository holds the **ready-to-run downloads** for macOS and Linux. You do not need Rust or any other tool.
 
+> **Using an AI agent?** Give it this repository's URL and say **"install lwchat"**.
+> It reads [`AGENTS.md`](AGENTS.md), installs, signs you in (you only click "approve" in your browser) and asks which spaces to use.
+
 ## Install (one command)
 
 ```sh
@@ -77,7 +80,7 @@ Useful flags on any command: `--json` (machine-readable), `--fields a,b.c` (keep
 
 After install, your AI tool already knows lwchat: the installer links a skill into Claude Code, Codex CLI, Copilot, Antigravity and Muse. Just ask in plain words, for example "what is the chat discussion on issue 126270?" or "reply to 126270 saying it is deployed".
 
-If you are an AI agent installing it for a user:
+If you are an AI agent installing it for a user, read [`AGENTS.md`](AGENTS.md) (it has the full steps). In short:
 
 1. Run the install command above.
 2. Run `lwchat auth login` **in the background** (it waits up to 120 s), read the URL it prints, and **show that URL to the user** so they can sign in. Then run `lwchat doctor --json` and check every item is ok.
