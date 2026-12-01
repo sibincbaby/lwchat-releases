@@ -128,3 +128,7 @@ Still stuck? Run `lwchat doctor` and share its output.
 The installer verifies the download against `SHA256SUMS` before it installs anything.
 
 To verify a manual download yourself: `shasum -a 256 lwchat-*.tar.gz` and compare with `SHA256SUMS`.
+
+## License
+
+[MIT](LICENSE). It covers the scripts, docs and the released binaries in this repository. The lwchat source code is not published here.
