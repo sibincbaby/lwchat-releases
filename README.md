@@ -37,6 +37,20 @@ tar xzf lwchat-*.tar.gz
 To install a specific version: `curl -fsSL .../install.sh | LWCHAT_VERSION=v0.5.0 sh`.
 To update, run the install command again. To remove: `lwchat uninstall` (your data in `~/.lwchat/` is kept).
 
+## Upgrading from the old Node version
+
+The old lwchat was an npm package. Remove it first, so it cannot shadow the new one. Your settings and sign-in in `~/.lwchat/` are kept.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/sibincbaby/lwchat-releases/main/check-old-install.sh | sh   # read-only report
+npm unlink -g lwchat      # or: npm uninstall -g lwchat   (repeat per Node version if you use nvm/mise)
+hash -r
+```
+
+Then run the install command above. Skill links are re-created automatically. If you had a scheduled standup or release-audit
+job (`crontab -l | grep lwchat`), re-create it with `lwchat standup cron install` / `lwchat release-audit cron install`.
+An AI agent does all of this for you: see [`AGENTS.md`](AGENTS.md), step 0.
+
 ## Set up (once, about two minutes)
 
 ```sh
@@ -107,6 +121,8 @@ Still stuck? Run `lwchat doctor` and share its output.
 | File | Purpose |
 |---|---|
 | `install.sh` | The one-command installer. Read it before you run it; it is short. |
+| `check-old-install.sh` | Read-only check for an old Node-based lwchat (changes nothing). |
+| `AGENTS.md` | Step-by-step instructions for AI agents. |
 | Releases | `lwchat-macos-arm64.tar.gz`, `lwchat-linux-x86_64.tar.gz`, and `SHA256SUMS`. |
 
 The installer verifies the download against `SHA256SUMS` before it installs anything.

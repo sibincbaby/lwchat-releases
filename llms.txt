@@ -5,5 +5,6 @@ To install and use it, follow the instructions in AGENTS.md (same content as REA
 
 - [AGENTS.md](https://raw.githubusercontent.com/sibincbaby/lwchat-releases/main/AGENTS.md): step-by-step install, sign-in, setup and usage rules for an AI agent
 - [README.md](https://raw.githubusercontent.com/sibincbaby/lwchat-releases/main/README.md): the same for humans
+- [check-old-install.sh](https://raw.githubusercontent.com/sibincbaby/lwchat-releases/main/check-old-install.sh): read-only check for an old Node-based lwchat (run before installing)
 - [install.sh](https://raw.githubusercontent.com/sibincbaby/lwchat-releases/main/install.sh): one-command installer
 - [Releases](https://github.com/sibincbaby/lwchat-releases/releases/latest): binaries and SHA256SUMS

@@ -6,6 +6,47 @@ Do not hand steps back to the user unless this file says you must (the browser s
 `lwchat` is a command-line tool for Google Chat and Redmine (find the chat thread for a Redmine issue, read, reply, DM,
 search, edit, react, inbox of mentions). It is one binary, no other software needed.
 
+## 0. Remove an old Node-based lwchat first (check, do not assume)
+
+Older lwchat was a Node/npm program. If it is still installed it can shadow the new binary on PATH and leave stale skill
+links or cron lines. Check before installing:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/sibincbaby/lwchat-releases/main/check-old-install.sh | sh
+```
+
+It only reads; it changes nothing. Read the last line:
+
+- `OLD_NODE_LWCHAT=no`: nothing to remove. Go to step 1.
+- `OLD_NODE_LWCHAT=yes`: clean up as below, then go to step 1.
+
+**Keep `~/.lwchat/`.** Its config, tokens and caches have the same format; the new lwchat reads them in place, so the user
+stays signed in. Never delete it. Make a copy first and tell the user where it is:
+
+```sh
+cp -R ~/.lwchat ~/lwchat-backup-$(date +%Y%m%d)
+```
+
+1. **The old program** (a line marked `NODE (script)`, or `npm ls -g` listing `lwchat`):
+   ```sh
+   npm unlink -g lwchat      # if it was installed with `npm link`
+   npm uninstall -g lwchat   # if it was installed from a registry or tarball
+   hash -r                   # forget the old path in this shell (mise users also run: mise reshim)
+   ```
+   If you use nvm, mise or volta, npm packages are per Node version: repeat for each version that lists it.
+   If the check shows a Node script somewhere else (not npm), tell the user the path and remove only that one file after they agree.
+2. **Skill links.** Usually nothing to do: the old and new versions use the same folders
+   (`~/.claude/skills/lwchat`, `~/.codex/skills/lwchat`, `~/.copilot/skills/lwchat`, `~/.gemini/antigravity/skills/lwchat`)
+   and the new installer re-links them to `~/.lwchat/skill/`. Only if the check shows `WHOLE DIR IS A LINK`, remove that one
+   symlink with plain `rm <path>` (never `rm -rf`), then step 2 recreates it. Do not delete real files you find there without asking.
+3. **Scheduled jobs.** If the check listed crontab lines, note them. After step 2 recreate each one with the new binary, using the same time:
+   `lwchat standup cron install --at HH:MM --days mon-sat` and `lwchat release-audit cron install --at HH:MM --days mon-sat`.
+   Then remove the old lines (`crontab -e`) so a job does not run twice. Ask the user before changing their crontab.
+4. **The old source checkout** (for example `~/my-works/lwchat`) can stay. Tell the user it is no longer used and can be deleted.
+
+After step 2, run the check again. It must report `OLD_NODE_LWCHAT=no`, and `file "$(command -v lwchat)"`
+must say Mach-O or ELF (a compiled program), not a text script. If not, something old is still first on PATH: fix that before continuing.
+
 ## 1. Check the machine
 
 ```sh
